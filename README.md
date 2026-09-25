@@ -101,7 +101,7 @@ Càmeres detectades a la xarxa local (`192.168.0.0/24`) fins ara:
 |---|---|---|---|---|
 | 192.168.0.23 | WVC W5M (fw `07.26100.07.25`, s/n `WVCA7TWMCOCBRFFY`) | 68-B9-D3-0A-6A-D2 | Sí | Confirmada per WS-Discovery; servei ONVIF a `:8899`. Info de dispositiu obtinguda sense credencials. Ports oberts: 80, 554, 8899. |
 | 192.168.0.18 | Shenzhen Trolink Technology (mateix fabricant/xarxa de MACs que la .23) | 68-B9-D3-0C-3A-A2 | No confirmada | Ports oberts: 80, 554 (RTSP). No respon a WS-Discovery — possiblement ONVIF desactivat o servei en un altre port. |
-| 192.168.0.14 | FN-LINK Technology (mòdul WiFi — possible càmera/dispositiu IoT, pendent d'identificar) | 80-9D-65-41-03-AA | No | Port obert: 80. |
+| 192.168.0.14 | FN-LINK Technology — **no és una càmera**: impressora 3D Elegoo (mòdul WiFi FN-LINK integrat) | 80-9D-65-41-03-AA | No | Port obert: 80 (interfície web Elegoo). Provat `/onvif/device_service` i `/onvif/services`: respon 200 amb la pàgina web normal, no dades ONVIF. |
 | 192.168.0.1 | Sercomm Corporation (probablement el router) | 78-81-02-B5-7A-06 | No | Ports oberts: 80, 443. |
 
 > Aquesta taula és una referència manual de l'estat de la xarxa en un moment donat (última actualització: escaneig del 2026-09-25). Per obtenir l'estat actual, executa `npm run scan`.
