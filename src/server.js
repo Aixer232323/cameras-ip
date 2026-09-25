@@ -11,6 +11,19 @@ const ONVIF_USER = process.env.ONVIF_USER;
 const ONVIF_PASS = process.env.ONVIF_PASS;
 const DISCOVERY_CACHE_MS = 30000;
 
+function parseExtraCameras() {
+  const raw = process.env.EXTRA_CAMERAS;
+  const extra = new Map();
+  if (!raw) return extra;
+  for (const entry of raw.split(',')) {
+    const [ip, xaddr] = entry.split('=').map((s) => s && s.trim());
+    if (ip && xaddr) extra.set(ip, { xaddr });
+  }
+  return extra;
+}
+
+const EXTRA_CAMERAS = parseExtraCameras();
+
 let discoveryCache = { time: 0, results: null };
 
 async function getOnvifResultsCached() {
@@ -19,6 +32,9 @@ async function getOnvifResultsCached() {
     return discoveryCache.results;
   }
   const results = await onvifDiscovery();
+  for (const [ip, entry] of EXTRA_CAMERAS) {
+    if (!results.has(ip)) results.set(ip, entry);
+  }
   discoveryCache = { time: now, results };
   return results;
 }

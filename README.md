@@ -85,6 +85,15 @@ node src/server.js
 
 El port per defecte és `3000` (configurable amb la variable `PORT`).
 
+### Càmeres que no responen a WS-Discovery
+
+Algunes càmeres (per exemple la `192.168.0.18`) no responen al WS-Discovery multicast tot i tenir servei ONVIF actiu en un port conegut. Per afegir-les manualment a la graella, passa la variable `EXTRA_CAMERAS` amb parelles `ip=xaddr` separades per comes:
+
+```
+$env:EXTRA_CAMERAS = "192.168.0.18=http://192.168.0.18:8899/onvif/device_service"
+node src/server.js
+```
+
 ### Com funciona
 
 1. El navegador demana `/api/cameras`, que fa WS-Discovery + `GetDeviceInformation` per llistar les càmeres (fabricant, model...).
