@@ -185,7 +185,14 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Servidor web a http://localhost:${PORT}`);
+  const pageUrl = `http://localhost:${PORT}`;
+  console.log(`Servidor web a ${pageUrl}`);
+  if (!process.env.NO_OPEN) {
+    const { exec } = require('child_process');
+    const cmd = process.platform === 'win32' ? `start "" "${pageUrl}"`
+      : process.platform === 'darwin' ? `open "${pageUrl}"` : `xdg-open "${pageUrl}"`;
+    exec(cmd, () => {});
+  }
   if (!ONVIF_USER || !ONVIF_PASS) {
     console.log('(Sense credencials ONVIF: passa ONVIF_USER/ONVIF_PASS si les cameres en requereixen)');
   }
